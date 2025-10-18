@@ -68,7 +68,7 @@ def add():
         with open("urls.json", "r", encoding="utf-8") as f:
             data = json.load(f)
         data[request.form["code"]] = {}
-        data[request.form["code"]]["target"] = request.form["url"]
+        data[request.form["code"]]["url"] = request.form["url"]
         data[request.form["code"]]["looks"] = 0
 
         title = request.form["name"]
@@ -127,7 +127,7 @@ def u(code):
         data[code]["looks"]+=1
         with open("urls.json","w",encoding="utf-8")as f:
             json.dump(data,f)
-        return redirect(data[code]["target"])
+        return redirect(data[code]["url"])
     except:
         return redirect(f"/")
 
